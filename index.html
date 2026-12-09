@@ -1,1074 +1,302 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Gestion École - School Management Software</title>
-
-    <meta name="description" content="Gestion École is a professional Windows school management software. Download a free 7-day trial for your school. Full version 800 MAD with a free Android companion application.">
-
-    <meta name="keywords" content="Gestion École, School Management Software, Windows School Software, School Administration, Morocco">
-
-    <meta name="author" content="Gestion École">
-
-    <style>
-        :root {
-            --primary: #1e3a8a;
-            --secondary: #2563eb;
-            --dark: #172554;
-            --text: #1f2937;
-            --muted: #6b7280;
-            --bg: #f3f6fb;
-            --card: #ffffff;
-            --border: #e5e7eb;
-            --green: #15803d;
-            --light-green: #dcfce7;
-            --orange: #fff7ed;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont,
-            "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.7;
-            color: var(--text);
-            background: var(--bg);
-            margin: 0;
-        }
-
-        a {
-            text-decoration: none;
-        }
-
-        .container {
-            max-width: 1050px;
-            margin: auto;
-            padding: 0 20px;
-        }
-
-        /* HEADER */
-
-        header {
-            background: white;
-            border-bottom: 1px solid var(--border);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .navbar {
-            max-width: 1050px;
-            margin: auto;
-            padding: 15px 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-        }
-
-        .logo {
-            color: var(--primary);
-            font-size: 1.35rem;
-            font-weight: 800;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 22px;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        .nav-links a {
-            color: var(--text);
-            font-size: .9rem;
-            font-weight: 600;
-        }
-
-        .nav-links a:hover {
-            color: var(--secondary);
-        }
-
-        /* BUTTONS */
-
-        .btn {
-            display: inline-block;
-            padding: 12px 23px;
-            background: var(--primary);
-            color: white !important;
-            border-radius: 8px;
-            font-weight: 700;
-            text-align: center;
-            transition: .2s;
-            border: none;
-            cursor: pointer;
-        }
-
-        .btn:hover {
-            background: var(--secondary);
-            transform: translateY(-2px);
-        }
-
-        .btn-green {
-            background: var(--green);
-        }
-
-        .btn-green:hover {
-            background: #166534;
-        }
-
-        .btn-outline {
-            background: white;
-            color: var(--primary) !important;
-            border: 1px solid var(--primary);
-        }
-
-        .btn-outline:hover {
-            background: #eff6ff;
-        }
-
-        /* HERO */
-
-        .hero {
-            background: linear-gradient(135deg, #172554, #2563eb);
-            color: white;
-            padding: 75px 20px;
-            text-align: center;
-        }
-
-        .hero-content {
-            max-width: 780px;
-            margin: auto;
-        }
-
-        .hero h1 {
-            font-size: 2.8rem;
-            line-height: 1.2;
-            margin: 15px 0;
-        }
-
-        .hero p {
-            font-size: 1.1rem;
-            color: #dbeafe;
-            margin: 15px auto 25px;
-            max-width: 650px;
-        }
-
-        .hero .btn {
-            margin: 5px;
-        }
-
-        .hero .btn-outline {
-            background: transparent;
-            color: white !important;
-            border-color: white;
-        }
-
-        .hero-badge {
-            display: inline-block;
-            background: rgba(255,255,255,.15);
-            border: 1px solid rgba(255,255,255,.3);
-            padding: 6px 15px;
-            border-radius: 30px;
-            font-size: .85rem;
-        }
-
-        /* SECTIONS */
-
-        section {
-            padding: 55px 0;
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 35px;
-        }
-
-        .section-title h2 {
-            color: var(--primary);
-            font-size: 1.8rem;
-            margin-bottom: 8px;
-        }
-
-        .section-title p {
-            color: var(--muted);
-            max-width: 650px;
-            margin: auto;
-        }
-
-        /* CARDS */
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 22px;
-        }
-
-        .card {
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 13px;
-            padding: 27px;
-            box-shadow: 0 4px 12px rgba(0,0,0,.03);
-        }
-
-        .card h3 {
-            color: var(--primary);
-            margin-top: 0;
-        }
-
-        .card p {
-            color: var(--muted);
-        }
-
-        .card ul {
-            padding-left: 20px;
-        }
-
-        .card li {
-            margin-bottom: 9px;
-        }
-
-        .icon {
-            font-size: 2rem;
-            margin-bottom: 10px;
-        }
-
-        .gift-badge {
-            display: inline-block;
-            background: var(--light-green);
-            color: var(--green);
-            padding: 5px 13px;
-            border-radius: 25px;
-            font-size: .8rem;
-            font-weight: 800;
-        }
-
-        /* PRICE */
-
-        .pricing {
-            background: white;
-            border: 2px solid #bfdbfe;
-            border-radius: 15px;
-            padding: 35px;
-            text-align: center;
-            max-width: 650px;
-            margin: auto;
-            box-shadow: 0 8px 25px rgba(30,58,138,.06);
-        }
-
-        .price {
-            font-size: 3rem;
-            font-weight: 900;
-            color: var(--primary);
-            margin: 5px 0;
-        }
-
-        .price small {
-            font-size: 1rem;
-        }
-
-        .price-note {
-            color: var(--muted);
-            margin-bottom: 20px;
-        }
-
-        .trial-badge {
-            display: inline-block;
-            background: var(--light-green);
-            color: var(--green);
-            padding: 8px 18px;
-            border-radius: 25px;
-            font-weight: 800;
-            margin-bottom: 15px;
-        }
-
-        /* FEATURES */
-
-        .features {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-        }
-
-        .feature {
-            background: white;
-            padding: 22px;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-        }
-
-        .feature h3 {
-            color: var(--primary);
-            font-size: 1.05rem;
-        }
-
-        .feature p {
-            color: var(--muted);
-            font-size: .92rem;
-        }
-
-        /* TRANSFER */
-
-        .steps {
-            counter-reset: step;
-            list-style: none;
-            padding: 0;
-        }
-
-        .steps li {
-            counter-increment: step;
-            position: relative;
-            background: white;
-            padding: 18px 20px 18px 65px;
-            margin-bottom: 13px;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-        }
-
-        .steps li::before {
-            content: counter(step);
-            position: absolute;
-            left: 17px;
-            top: 17px;
-            width: 30px;
-            height: 30px;
-            background: var(--primary);
-            color: white;
-            text-align: center;
-            line-height: 30px;
-            border-radius: 50%;
-            font-weight: bold;
-        }
-
-        .warning {
-            background: var(--orange);
-            color: #9a3412;
-            border: 1px solid #fed7aa;
-            border-radius: 10px;
-            padding: 17px;
-            margin-top: 20px;
-        }
-
-        /* DOWNLOAD */
-
-        .download-box {
-            background: #eff6ff;
-            border: 1px solid #bfdbfe;
-            border-radius: 13px;
-            padding: 27px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .download-box h3 {
-            color: var(--primary);
-            margin: 0 0 5px;
-        }
-
-        .download-box p {
-            color: var(--muted);
-            margin: 5px 0;
-        }
-
-        /* PRIVACY */
-
-        .privacy {
-            background: white;
-            padding: 30px;
-            border: 1px solid var(--border);
-            border-radius: 13px;
-        }
-
-        .privacy h2 {
-            color: var(--primary);
-            font-size: 1.2rem;
-            margin-top: 27px;
-        }
-
-        .privacy p,
-        .privacy li {
-            color: #4b5563;
-        }
-
-        .privacy ul {
-            padding-left: 22px;
-        }
-
-        /* CONTACT */
-
-        .contact-box {
-            background: var(--dark);
-            color: white;
-            text-align: center;
-            padding: 45px 25px;
-            border-radius: 15px;
-        }
-
-        .contact-box h2 {
-            font-size: 1.8rem;
-        }
-
-        .contact-box p {
-            color: #dbeafe;
-        }
-
-        /* FOOTER */
-
-        footer {
-            background: white;
-            border-top: 1px solid var(--border);
-            padding: 25px 15px;
-            text-align: center;
-            color: var(--muted);
-            font-size: .85rem;
-        }
-
-        footer a {
-            color: var(--primary);
-        }
-
-        /* RESPONSIVE */
-
-        @media(max-width: 700px) {
-
-            .grid,
-            .features {
-                grid-template-columns: 1fr;
-            }
-
-            .hero {
-                padding: 55px 15px;
-            }
-
-            .hero h1 {
-                font-size: 2rem;
-            }
-
-            .navbar {
-                flex-direction: column;
-            }
-
-            .nav-links {
-                justify-content: center;
-                gap: 13px;
-            }
-
-            .price {
-                font-size: 2.4rem;
-            }
-
-            .download-box {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            .download-box .btn {
-                width: 100%;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gestion École is a Windows desktop school-management solution with a complementary Android application. Try it free for 7 days.">
+  <meta name="theme-color" content="#173b82">
+  <title>Gestion École | School Management Software</title>
+  <style>
+    :root {
+      --navy: #173b82;
+      --blue: #2563d9;
+      --blue-dark: #153879;
+      --ink: #17243b;
+      --muted: #64748b;
+      --bg: #f4f7fd;
+      --line: #e1e8f2;
+      --white: #fff;
+      --green: #13834b;
+      --shadow: 0 14px 36px rgba(22, 49, 91, .09);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      height: 72px; background: rgba(255,255,255,.97);
+      border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; position: sticky; top: 0; z-index: 10;
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { text-decoration: none; font-size: 23px; font-weight: 800; color: var(--navy); white-space: nowrap; }
+    .brand span { margin-right: 8px; }
+    nav { display: flex; align-items: center; gap: 25px; }
+    nav a { text-decoration: none; font-size: 14px; font-weight: 700; color: #263449; }
+    nav a:hover { color: var(--blue); }
+    .hero {
+      color: white; text-align: center; padding: 88px 20px 92px;
+      background: linear-gradient(115deg, #192f68 0%, #1e4da9 58%, #2865e5 100%);
+    }
+    .eyebrow {
+      display: inline-block; padding: 7px 16px; border: 1px solid rgba(255,255,255,.35);
+      border-radius: 999px; background: rgba(255,255,255,.13); font-size: 14px;
+    }
+    h1 { margin: 20px auto 14px; max-width: 900px; font-size: clamp(34px, 5vw, 54px); line-height: 1.13; }
+    .hero p { max-width: 700px; margin: 0 auto 18px; color: #e8efff; font-size: 18px; }
+    .hero .subline { margin-top: 25px; font-size: 17px; font-weight: 700; }
+    .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
+      padding: 12px 23px; border-radius: 10px; text-decoration: none; font-weight: 800;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.15); }
+    .btn-primary { color: white; background: #102f70; }
+    .btn-outline { color: white; border: 1px solid rgba(255,255,255,.8); }
+    .btn-blue { color: white; background: var(--blue); }
+    .btn-green { color: white; background: #16834e; }
+    section { padding: 72px 0; }
+    .section-heading { text-align: center; margin: 0 auto 34px; max-width: 760px; }
+    .section-heading h2 { color: var(--navy); font-size: clamp(26px, 3vw, 34px); margin: 0 0 8px; }
+    .section-heading p { color: var(--muted); margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: white; border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 24px; box-shadow: 0 5px 18px rgba(22,49,91,.035);
+    }
+    .card .icon { font-size: 25px; display: block; margin-bottom: 12px; }
+    .card h3 { color: var(--navy); margin: 0 0 7px; font-size: 18px; }
+    .card p { color: var(--muted); margin: 0; font-size: 14px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: stretch; }
+    .product-card { padding: 30px; }
+    .product-card h3 { font-size: 21px; }
+    .product-card ul { padding-left: 20px; margin: 15px 0 0; color: #526176; }
+    .product-card li { margin: 7px 0; }
+    .included { display: inline-block; margin-top: 17px; color: var(--green); font-size: 13px; font-weight: 800; }
+    .steps { display: grid; gap: 12px; max-width: 850px; margin: 0 auto; }
+    .step {
+      display: flex; align-items: flex-start; gap: 14px; background: white;
+      border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px;
+    }
+    .step-number {
+      flex: 0 0 28px; height: 28px; border-radius: 50%; background: var(--navy);
+      color: white; display: grid; place-items: center; font-size: 13px; font-weight: 800;
+    }
+    .step strong { display: block; color: var(--navy); margin-bottom: 2px; }
+    .step p { margin: 0; color: var(--muted); font-size: 14px; }
+    .warning {
+      max-width: 850px; margin: 16px auto 0; padding: 17px 20px; border-radius: 12px;
+      border: 1px solid #f2c46d; background: #fff9eb; color: #795318; font-size: 14px;
+    }
+    .pricing-wrap { max-width: 530px; margin: 0 auto; }
+    .price-card {
+      text-align: center; background: white; border: 1px solid #cbd9ef;
+      border-radius: 20px; padding: 34px; box-shadow: var(--shadow);
+    }
+    .trial {
+      display: inline-block; color: #087747; background: #e5f7ed; padding: 5px 13px;
+      border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: .3px;
+    }
+    .price-card h3 { margin: 17px 0 3px; color: var(--navy); }
+    .price { margin: 6px 0 8px; color: var(--navy); font-size: 43px; line-height: 1.2; font-weight: 900; }
+    .price small { font-size: 15px; }
+    .price-note { color: var(--muted); font-size: 14px; }
+    .price-card .actions { margin-top: 22px; }
+    .download-box {
+      background: linear-gradient(120deg, #edf4ff, #fff); border: 1px solid #d7e4f8;
+      border-radius: var(--radius); padding: 28px; text-align: center;
+    }
+    .download-box h2 { color: var(--navy); margin: 0 0 8px; }
+    .download-box p { color: var(--muted); margin: 0 auto 18px; max-width: 650px; }
+    .privacy { color: var(--muted); font-size: 14px; max-width: 850px; margin: 0 auto; }
+    footer { padding: 27px 0; background: #102b60; color: #dce7fb; text-align: center; font-size: 13px; }
+    footer a { color: white; }
+    @media (max-width: 760px) {
+      header { height: auto; padding: 14px 0; }
+      .nav { align-items: flex-start; flex-direction: column; gap: 10px; }
+      nav { gap: 13px; flex-wrap: wrap; }
+      nav a { font-size: 13px; }
+      .hero { padding: 66px 18px 70px; }
+      section { padding: 54px 0; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .two-col { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .container { width: min(100% - 28px, 1120px); }
+      .grid { grid-template-columns: 1fr; }
+      .brand { font-size: 21px; }
+      nav { gap: 10px 14px; }
+      .hero p { font-size: 16px; }
+      .card, .product-card { padding: 21px; }
+      .price-card { padding: 27px 20px; }
+      .btn { width: 100%; }
+      .actions { width: 100%; }
+    }
+  </style>
 </head>
-
 <body>
-
-<!-- HEADER -->
-
-<header>
-    <nav class="navbar">
-
-        <a href="#" class="logo">🎓 Gestion École</a>
-
-        <div class="nav-links">
-            <a href="#features">Features</a>
-            <a href="#mobile">Mobile App</a>
-            <a href="#pricing">Pricing</a>
-            <a href="#download">Download</a>
-            <a href="#privacy">Privacy</a>
-        </div>
-
-    </nav>
-</header>
-
-
-<!-- HERO -->
-
-<div class="hero">
-
-    <div class="hero-content">
-
-        <span class="hero-badge">
-            Professional School Management Software
-        </span>
-
-        <h1>Manage Your School More Efficiently</h1>
-
-        <p>
-            Discover Gestion École, a practical desktop
-            solution designed to simplify the administrative
-            and educational management of your institution.
-        </p>
-
-        <p>
-            Windows Software + Complimentary Android Application
-        </p>
-
-        <a href="#download" class="btn">
-            Download Free Trial
-        </a>
-
-        <a href="#pricing" class="btn btn-outline">
-            View Pricing
-        </a>
-
-    </div>
-
-</div>
-
-
-<main class="container">
-
-
-<!-- SOFTWARE FEATURES -->
-
-<section id="features">
-
-    <div class="section-title">
-
-        <h2>Discover Gestion École</h2>
-
-        <p>
-            A desktop solution designed to organize
-            the daily administrative operations of
-            educational institutions.
-        </p>
-
-    </div>
-
-    <div class="features">
-
-        <div class="feature">
-            <div class="icon">👨‍🎓</div>
-            <h3>Student Management</h3>
-            <p>
-                Organize student information and
-                educational records.
-            </p>
-        </div>
-
-        <div class="feature">
-            <div class="icon">🏫</div>
-            <h3>School Administration</h3>
-            <p>
-                Manage classes and institutional
-                administrative information.
-            </p>
-        </div>
-
-        <div class="feature">
-            <div class="icon">📊</div>
-            <h3>Educational Records</h3>
-            <p>
-                Organize marks, results and
-                educational information.
-            </p>
-        </div>
-
-        <div class="feature">
-            <div class="icon">👥</div>
-            <h3>Staff Management</h3>
-            <p>
-                Organize information related to
-                teachers and administrative staff.
-            </p>
-        </div>
-
-        <div class="feature">
-            <div class="icon">💾</div>
-            <h3>Local Database</h3>
-            <p>
-                Keep institutional records in your
-                local database.
-            </p>
-        </div>
-
-        <div class="feature">
-            <div class="icon">🔄</div>
-            <h3>Data Exchange</h3>
-            <p>
-                Transfer database files between
-                your computer and smartphone.
-            </p>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- PRODUCTS -->
-
-<section id="mobile">
-
-    <div class="section-title">
-
-        <h2>One Purchase, Two Applications</h2>
-
-        <p>
-            Purchase the Windows desktop software
-            and receive the Android companion
-            application at no additional cost.
-        </p>
-
-    </div>
-
-    <div class="grid">
-
-        <div class="card">
-
-            <div class="icon">💻</div>
-
-            <h3>Windows Desktop Software</h3>
-
-            <p>
-                The main product, designed for
-                educational institution management.
-            </p>
-
-            <ul>
-                <li>Windows 64-bit</li>
-                <li>Local database management</li>
-                <li>Administrative and educational operations</li>
-                <li>Database export and restoration</li>
-            </ul>
-
-            <strong>Paid Software</strong>
-
-        </div>
-
-
-        <div class="card">
-
-            <div class="icon">📱</div>
-
-            <span class="gift">FREE WITH PURCHASE</span>
-
-            <h3>Android Companion Application</h3>
-
-            <p>
-                Every customer who purchases
-                Gestion École receives the Android
-                APK application.
-            </p>
-
-            <ul>
-                <li>Receive the exported database</li>
-                <li>Work with transferred data</li>
-                <li>Send the database back to Windows</li>
-                <li>Delivered via WhatsApp after purchase</li>
-            </ul>
-
-            <strong>Included at no additional cost</strong>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- DATA EXCHANGE -->
-
-<section>
-
-    <div class="section-title">
-
-        <h2>How Does Data Exchange Work?</h2>
-
-        <p>
-            Exchange your institutional database
-            between your Windows computer and
-            Android smartphone.
-        </p>
-
-    </div>
-
-    <ol class="steps">
-
-        <li>
-            <strong>Export the database:</strong>
-            Export your institutional database
-            from the Windows desktop software.
-        </li>
-
-        <li>
-            <strong>Transfer it to your phone:</strong>
-            Send the database file through WhatsApp
-            or another supported transfer method.
-        </li>
-
-        <li>
-            <strong>Use the Android application:</strong>
-            Receive and work with the transferred
-            database on your smartphone.
-        </li>
-
-        <li>
-            <strong>Send the database back:</strong>
-            Transfer the updated database from
-            your phone to your computer.
-        </li>
-
-        <li>
-            <strong>Restore on Windows:</strong>
-            Import the returned database into
-            Gestion École.
-        </li>
-
-    </ol>
-
-    <div class="warning">
-
-        <strong>Important – Database Replacement</strong>
-
-        <p>
-            Restoring a database from the smartphone
-            replaces the existing database on the
-            computer. It does not merge the two databases.
-        </p>
-
-        <p>
-            Always create a backup of your current
-            database before restoring another database.
-        </p>
-
-    </div>
-
-</section>
-
-
-<!-- PRICING -->
-
-<section id="pricing">
-
-    <div class="section-title">
-
-        <h2>Simple and Transparent Pricing</h2>
-
-        <p>
-            Try the software before purchasing
-            the full version.
-        </p>
-
-    </div>
-
-    <div class="pricing">
-
-        <span class="trial-badge">
-            7 DAYS FREE TRIAL
-        </span>
-
-        <h3>Gestion École – Full Version</h3>
-
-        <div class="price">
-            800.00 <small>MAD</small>
-        </div>
-
-        <p class="price-note">
-            One purchase for the Windows desktop software
-            and its Android companion application.
-        </p>
-
-        <ul style="list-style:none;padding:0;">
-
-            <li>✓ Free 7-day trial</li>
-
-            <li>✓ Full Windows version after purchase</li>
-
-            <li>✓ Android APK included</li>
-
-            <li>✓ WhatsApp delivery of the Android application</li>
-
-        </ul>
-
-        <a href="#download" class="btn">
-            Start Your Free Trial
-        </a>
-
-    </div>
-
-</section>
-
-
-<!-- DOWNLOAD -->
-
-<section id="download">
-
-    <div class="section-title">
-
-        <h2>Download Gestion École</h2>
-
-        <p>
-            Download the installer and enjoy
-            a 7-day free trial.
-        </p>
-
-    </div>
-
-    <div class="download-box">
-
-        <div>
-
-            <h3>Gestion École – Windows 64-bit</h3>
-
-            <p>Official version v1.0 – 32 MB</p>
-
-            <strong style="color:var(--green);">
-                7-day free trial included
-            </strong>
-
-        </div>
-
-        <a
-            href="https://github.com/medbou-GH/gestion-ecole-privacy/releases/download/v1.0/Setup_Gestion_Ecole.exe"
-            class="btn">
-
-            📥 Download Free Trial
-
-        </a>
-
-    </div>
-
-    <div class="card" style="margin-top:20px;">
-
-        <h3>What Happens After the 7-Day Trial?</h3>
-
-        <p>
-            After the trial period expires, contact
-            our support team through WhatsApp to
-            obtain the full version.
-        </p>
-
-        <p>
-            <strong>Full version price: 800.00 MAD</strong>
-        </p>
-
-        <p>
-            The Android companion APK is provided
-            to customers after purchasing the
-            desktop software.
-        </p>
-
-        <a
-            href="https://wa.me/212XXXXXXXXX?text=Hello%2C%20I%20am%20interested%20in%20the%20full%20version%20of%20Gestion%20Ecole."
-            class="btn btn-green">
-
-            Contact Us on WhatsApp
-
-        </a>
-
-    </div>
-
-</section>
-
-
-<!-- PRIVACY POLICY -->
-
-<section id="privacy">
-
-    <div class="section-title">
-
-        <h2>Privacy Policy</h2>
-
-        <p>
-            How Gestion École handles institutional
-            information and personal data.
-        </p>
-
-    </div>
-
-    <div class="privacy">
-
-        <span class="gift">OFFICIAL POLICY</span>
-
-        <h2>Privacy Policy for Gestion École</h2>
-
-        <p style="color:var(--muted);">
-            Last updated: October 2026
-        </p>
-
-
-        <h2>1. Overview</h2>
-
-        <p>
-            This Privacy Policy explains how
-            <strong>Gestion École</strong>
-            ("the Application", "we", "us")
-            treats user data and institutional records.
-
-            We respect the privacy of educational
-            institutions, staff, teachers and students.
-        </p>
-
-
-        <h2>2. Data Storage and Processing</h2>
-
-        <ul>
-
-            <li>
-                <strong>Local Data Storage:</strong>
-                Student records, staff information,
-                marks, financial entries and timetables
-                are stored in the local database on
-                your computer or local network.
-            </li>
-
-            <li>
-                <strong>No Automatic Cloud Transfer:</strong>
-                The desktop application does not
-                automatically upload institutional
-                records to cloud servers.
-            </li>
-
-            <li>
-                <strong>Manual Data Transfer:</strong>
-                Users may manually export and transfer
-                database files through WhatsApp or
-                other communication and storage services.
-                Such services are subject to their own
-                privacy policies.
-            </li>
-
-            <li>
-                <strong>Licensing:</strong>
-                The Application may contact our
-                licensing server to verify license
-                activation and validate device
-                identifiers (Hardware ID).
-            </li>
-
-        </ul>
-
-
-        <h2>3. Ownership and Data Control</h2>
-
-        <p>
-            The educational establishment retains
-            ownership and control over the institutional
-            information entered into the Application.
-
-            Users can back up, export or erase their
-            database.
-        </p>
-
-
-        <h2>4. Database Transfer and Replacement</h2>
-
-        <p>
-            Users can manually transfer their database
-            between the Windows desktop software and
-            the Android companion application.
-        </p>
-
-        <p>
-            Restoring a database on the computer
-            replaces the existing database.
-            It does not merge the two databases.
-            Users should create a backup before
-            restoring another database.
-        </p>
-
-
-        <h2>5. Security</h2>
-
-        <p>
-            We develop our application following
-            Windows security practices to help
-            safeguard administrative files.
-
-            Users are advised to protect database
-            access using strong credentials and
-            appropriate access privileges.
-        </p>
-
-
-        <h2>6. Contact Us</h2>
-
-        <p>
-            For questions regarding this Privacy Policy,
-            the software or purchasing, please contact
-            our support team.
-        </p>
-
-        <ul>
-
-            <li>
-                Email:
-                <strong>contact@your-school-app.com</strong>
-            </li>
-
-        </ul>
-
-    </div>
-
-</section>
-
-
-<!-- CONTACT -->
-
-<section>
-
-    <div class="contact-box">
-
-        <h2>Ready to Try Gestion École?</h2>
-
-        <p>
-            Download the software, explore its features
-            and enjoy your 7-day free trial.
-        </p>
-
-        <a href="#download" class="btn btn-outline">
-            Download Free Trial
-        </a>
-
-    </div>
-
-</section>
-
-
-</main>
-
-
-<!-- FOOTER -->
-
-<footer>
-
-    <p>
-        &copy; 2026 Gestion École.
-        All rights reserved.
-    </p>
-
-    <p>
-        <a href="#privacy">Privacy Policy</a>
-        |
-        <a href="#download">Download</a>
-        |
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top"><span>🎓</span>Gestion École</a>
+      <nav aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#mobile">Mobile App</a>
         <a href="#pricing">Pricing</a>
-    </p>
+        <a href="#download">Download</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+    </div>
+  </header>
 
-</footer>
+  <main id="top">
+    <section class="hero">
+      <div class="eyebrow">Professional School Management Software</div>
+      <h1>Manage Your School More Efficiently</h1>
+      <p>Discover Gestion École, a practical desktop solution designed to simplify the administrative and educational management of your institution.</p>
+      <p class="subline">Windows Software + Complimentary Android Application</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#download">Download Free Trial</a>
+        <a class="btn btn-outline" href="#pricing">View Pricing</a>
+      </div>
+    </section>
 
+    <section id="features">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Discover Gestion École</h2>
+          <p>A desktop solution designed to organize the daily administrative operations of educational institutions.</p>
+        </div>
+        <div class="grid">
+          <article class="card"><span class="icon">👨‍🎓</span><h3>Student Management</h3><p>Organize student information and keep essential school records together.</p></article>
+          <article class="card"><span class="icon">🏫</span><h3>School Administration</h3><p>Manage the administrative information and everyday organization of your institution.</p></article>
+          <article class="card"><span class="icon">📊</span><h3>Educational Records</h3><p>Keep educational information and school records organized and accessible.</p></article>
+          <article class="card"><span class="icon">👥</span><h3>Staff Management</h3><p>Organize staff information and the related administrative records.</p></article>
+          <article class="card"><span class="icon">💾</span><h3>Local Database</h3><p>Your school's working database is managed by the desktop software on your computer.</p></article>
+          <article class="card"><span class="icon">🔄</span><h3>Data Exchange</h3><p>Transfer the database between the computer and the Android application when needed.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="mobile" style="background:#edf2fb;">
+      <div class="container">
+        <div class="section-heading">
+          <h2>One Purchase, Two Applications</h2>
+          <p>Purchase the Windows desktop software and receive the Android companion application at no additional cost.</p>
+        </div>
+        <div class="two-col">
+          <article class="card product-card">
+            <span class="icon">🖥️</span>
+            <h3>Windows Desktop Software</h3>
+            <p>The main application, designed to be installed and used on a Windows computer.</p>
+            <ul>
+              <li>Windows desktop installation</li>
+              <li>School information management</li>
+              <li>Local database</li>
+              <li>Database export and restoration</li>
+            </ul>
+            <span class="included">7-day free trial available</span>
+          </article>
+          <article class="card product-card">
+            <span class="icon">📱</span>
+            <h3>Android Companion Application</h3>
+            <p>A complementary mobile application for working with the database transferred from the desktop software.</p>
+            <ul>
+              <li>Receive the exported database</li>
+              <li>Work with the transferred data</li>
+              <li>Send the database back to the computer</li>
+            </ul>
+            <span class="included">Included with the desktop software purchase</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="exchange">
+      <div class="container">
+        <div class="section-heading">
+          <h2>How Does Data Exchange Work?</h2>
+          <p>Move your institutional database between your Windows computer and Android phone.</p>
+        </div>
+        <div class="steps">
+          <div class="step"><span class="step-number">1</span><div><strong>Export the database</strong><p>Export the institutional database from the Gestion École desktop software.</p></div></div>
+          <div class="step"><span class="step-number">2</span><div><strong>Transfer it to your phone</strong><p>Send the exported database to your phone using WhatsApp or another supported transfer method.</p></div></div>
+          <div class="step"><span class="step-number">3</span><div><strong>Use the Android application</strong><p>Open the transferred database with the Android companion application.</p></div></div>
+          <div class="step"><span class="step-number">4</span><div><strong>Send the database back</strong><p>When you have finished, transfer the database back to your computer.</p></div></div>
+          <div class="step"><span class="step-number">5</span><div><strong>Restore it in Windows</strong><p>Restore the returned database using the desktop software.</p></div></div>
+        </div>
+        <div class="warning"><strong>Important — Database Replacement:</strong> Restoring the returned database replaces the existing database; it does not merge the two databases. Always make a backup of your current database before restoring another one.</div>
+      </div>
+    </section>
+
+    <section id="pricing" style="background:#edf2fb;">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Simple and Transparent Pricing</h2>
+          <p>Try the software before purchasing the full version.</p>
+        </div>
+        <div class="pricing-wrap">
+          <div class="price-card">
+            <span class="trial">7 DAYS FREE TRIAL</span>
+            <h3>Gestion École — Full Version</h3>
+            <div class="price">800.00 <small>MAD</small></div>
+            <p class="price-note">The full version is available after the 7-day free trial. Contact us on WhatsApp to obtain the full version. The Android companion application is included at no extra cost.</p>
+            <div class="actions">
+              <a class="btn btn-green whatsapp-link" href="#" target="_blank" rel="noopener">Contact us on WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="container">
+        <div class="download-box">
+          <h2>Start Your Free 7-Day Trial</h2>
+          <p>Download the Gestion École Windows installer and try the software for seven days. After the trial, contact us on WhatsApp to obtain the full version.</p>
+          <div class="actions">
+            <a class="btn btn-blue" href="https://github.com/medbou-GH/gestion-ecole-privacy/releases/download/v1.0/Setup_Gestion_Ecole.exe">Download for Windows</a>
+            <a class="btn btn-green whatsapp-link" href="#" target="_blank" rel="noopener">Ask about the Full Version</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy" style="padding-top:30px;">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Privacy</h2>
+        </div>
+        <p class="privacy">Gestion École uses a local database for the school's working data. When using the Android companion application, the database is transferred manually between the computer and the phone by the user. Please keep backup copies of your database before transferring or restoring it. Any information shared through WhatsApp is subject to WhatsApp's own terms and privacy policy.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> Gestion École. All rights reserved.</p>
+      <p>Questions or purchase enquiries? <a class="whatsapp-link" href="#" target="_blank" rel="noopener">Contact us on WhatsApp</a>.</p>
+    </div>
+  </footer>
+
+  <script>
+    // WhatsApp number in international format: Morocco +212, without the leading 0.
+    const whatsappNumber = "212668413364";
+    const whatsappMessage = "مرحباً، أنا مهتم باقتناء برنامج Gestion École. أرجو إرشادي إلى طريقة الحصول على النسخة الكاملة.";
+    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+
+    document.querySelectorAll(".whatsapp-link").forEach((link) => {
+      link.href = whatsappUrl;
+    });
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
